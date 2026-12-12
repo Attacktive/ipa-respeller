@@ -71,6 +71,14 @@ const CONFORMANCE_CASES: ConformanceCase[] = [
 	{ family: 'optional segments', label: 'optional schwa preserves preceding stress', ipa: '/ˈmɛm(ə).ɹi/', respelling: '/MEHM(uh) ree/' },
 	{ family: 'nasal vowels', label: 'open back nasal vowel', ipa: 'ɑ̃', respelling: 'on' },
 	{ family: 'nasal vowels', label: 'open-mid front nasal vowel', ipa: 'ɛ̃', respelling: 'an' },
+	{ family: 'nasal vowels', label: 'tremble', ipa: '/ˈtɹɛ̃m.bəl/', respelling: '/TREHM buhl/' },
+	{ family: 'nasal vowels', label: 'mental', ipa: '/ˈmɛ̃n.təl/', respelling: '/MEHN tuhl/' },
+	{ family: 'nasal vowels', label: 'pencil', ipa: '/ˈpɛ̃n.səl/', respelling: '/PEHN suhl/' },
+	{ family: 'nasal vowels', label: 'census', ipa: '/ˈsɛ̃n.səs/', respelling: '/SEHN suhs/' },
+	{ family: 'nasal vowels', label: 'bench', ipa: '/ˈbɛ̃nt͡ʃ/', respelling: '/BEHNCH/' },
+	{ family: 'nasal vowels', label: 'nasal followed by a stop in one chunk', ipa: 'ɛ̃ŋk', respelling: 'ehnk' },
+	{ family: 'nasal vowels', label: 'nasal across an explicit boundary', ipa: 'ɛ̃.nə', respelling: 'an nuh' },
+	{ family: 'nasal vowels', label: 'non-nasal consonant', ipa: 'ɛ̃t', respelling: 'ant' },
 	{ family: 'ignored detail', label: 'aspiration is intentionally ignored', ipa: 'tʰ', respelling: 't' },
 	{ family: 'ignored detail', label: 'half-length is intentionally ignored', ipa: 'ɛˑ', respelling: 'eh' }
 ];

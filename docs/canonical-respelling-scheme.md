@@ -156,6 +156,8 @@ The supported nasal-vowel chunks are:
 | `ɔ̃` | `on`                 |
 | `œ̃` | `un`                 |
 
+Directly before a nasal consonant, the converter treats `ɛ̃` as the DRESS vowel `ɛ` (`eh`) and spells the consonant once. For example, `/ˈmɛ̃n.təl/` becomes `/MEHN tuhl/` and `/ˈtɹɛ̃m.bəl/` becomes `/TREHM buhl/`. An explicit syllable boundary blocks this rule: `ɛ̃.nə` becomes `an nuh`.
+
 Other explicit foreign-reference mappings include `x → kh`, `y → ue`, `œ → eu`, and `a → ah`.
 
 These mappings are deliberate exceptions. A foreign or narrow phoneme is not accepted merely because it could be approximated by a nearby English sound.

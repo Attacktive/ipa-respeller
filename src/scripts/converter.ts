@@ -97,25 +97,32 @@ const findPriceRhoticIndex = (tokens: ParsedToken[], priceIndex: number) => {
 	return undefined;
 };
 
-/** Treat the equivalent rhotic spellings aɪɚ and aɪ.ɚ as the existing aɪər chunk. */
-const combinePriceRhotic = (tokens: ParsedToken[]) => {
-	const combined: ParsedToken[] = [];
+/** Check the first segment because the ŋk chunk as a whole is classified as a stop. */
+const startsWithNasal = (token: ParsedToken | undefined) => token?.kind === 'phoneme' && symbolByIpa.get(token.ipa[0])?.category === 'nasal';
+
+const normalizeVowels = (tokens: ParsedToken[]) => {
+	const normalized: ParsedToken[] = [];
 
 	for (let i = 0; i < tokens.length; i++) {
 		const token = tokens[i];
+		if (token.kind === 'phoneme' && token.ipa === 'ɛ̃' && startsWithNasal(tokens[i + 1])) {
+			normalized.push({ ...token, ipa: 'ɛ' });
+			continue;
+		}
+
 		if (token.kind === 'phoneme' && token.ipa === 'aɪ') {
 			const rhoticIndex = findPriceRhoticIndex(tokens, i);
 			if (rhoticIndex !== undefined) {
-				combined.push({ ...token, ipa: 'aɪər' });
+				normalized.push({ ...token, ipa: 'aɪər' });
 				i = rhoticIndex;
 				continue;
 			}
 		}
 
-		combined.push(token);
+		normalized.push(token);
 	}
 
-	return combined;
+	return normalized;
 };
 
 /** Treat safe IPA consonant aliases as their canonical spellings for PRICE-coda matching. */
@@ -203,7 +210,7 @@ const OPTIONAL_DELIMITERS = {
 } as const;
 
 const convert = (ipa: string) => {
-	const tokens = combinePriceRhotic(removeEmptyOptionalGroups(parseIpa(ipa)));
+	const tokens = normalizeVowels(removeEmptyOptionalGroups(parseIpa(ipa)));
 	const syllableBoundaries = findSyllableBoundaries(tokens);
 	const result: string[] = [];
 	let currentSyllable: SyllablePart[] = [];
