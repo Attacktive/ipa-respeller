@@ -78,7 +78,10 @@ const matchCandidateAt = (ipa: string, index: number, candidate: string): ChunkM
 			sourceIndex++;
 		}
 
-		if (ipa.charAt(sourceIndex) !== candidate.charAt(candidateIndex)) {
+		const actual = ipa.charAt(sourceIndex);
+		const expected = candidate.charAt(candidateIndex);
+		const isRhoticAlias = candidateIndex > 0 && expected === 'r' && actual === 'ɹ';
+		if (actual !== expected && !isRhoticAlias) {
 			return undefined;
 		}
 

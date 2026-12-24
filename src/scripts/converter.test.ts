@@ -229,6 +229,30 @@ describe(
 			}
 		);
 
+		it.each(
+			[
+				['/ˈsaʊər/', '/SAUER/'],
+				['/ˈsaʊəɹ/', '/SAUER/'],
+				['ɛəɹ', 'air'],
+				['ɪəɹ', 'eer'],
+				['aɪəɹ', 'ire'],
+				['ɔɪəɹ', 'oir'],
+				['ʊəɹ', 'oor'],
+				['ɜːɹ', 'ur'],
+				['jʊəɹ', 'ure'],
+				['əɹ', 'er'],
+				['ɜɹj', 'ury'],
+				['ɜɹi', 'uhree'],
+				['ɜɹju', 'uhrew']
+			]
+		)(
+			'respells the rhotic sequence in %s as %s',
+			(ipa, respelling) => {
+				expect(convert(ipa))
+					.toBe(respelling);
+			}
+		);
+
 		it(
 			'matches readable whole-word rhotic examples',
 			() => {

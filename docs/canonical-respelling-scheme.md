@@ -74,7 +74,8 @@ Vowel length is not encoded in the respelling. A standalone length mark (`ː`) i
 
 ## Rhotic vowels
 
-The converter reads `r` as a separate consonant if a recognized vowel chunk starts immediately after it: compare `ɜr → ur` with `ɜri → uhree`.
+Both `r` and `ɹ` work in every rhotic vowel below: `/ˈsaʊər/` and `/ˈsaʊəɹ/` both become `/SAUER/`.
+The converter reads either symbol as a separate consonant if a recognized vowel chunk starts immediately after it: compare `ɜr → ur` with `ɜri → uhree`.
 The chunk can contain more than one symbol: `j` alone is a consonant (`ɜrj → ury`), but `ju` is a vowel chunk (`ɜrju → uhrew`).
 
 Ordinary vowel-plus-`r` forms are compositional: use the canonical base-vowel spelling and append `r`.
