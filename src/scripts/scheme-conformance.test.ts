@@ -55,6 +55,8 @@ const CONFORMANCE_CASES: ConformanceCase[] = [
 	{ family: 'rhotic vowels', label: 'near vowel with rhotic schwa', ipa: 'ɪɚ', respelling: 'eer' },
 	{ family: 'stress', label: 'primary stress uppercases the syllable', ipa: 'ˈstrɪkt', respelling: 'STRIHKT' },
 	{ family: 'stress', label: 'secondary stress stops primary stress propagation', ipa: 'ˈæbˌstrækt', respelling: 'ABstrakt' },
+	{ family: 'stress', label: 'primary stress between vowels', ipa: 'iˈɑ', respelling: 'ee AH' },
+	{ family: 'stress', label: 'secondary stress between vowels', ipa: 'ˈiˌɔr', respelling: 'EE awr' },
 	{ family: 'multisyllabic', label: 'explicit syllable boundaries become spaces', ipa: 'kæt.ər.pɪl.ər', respelling: 'kat er pihl er' },
 	{ family: 'optional segments', label: 'optional glide stays parenthesized', ipa: '/səˈl(j)uːʃən/', respelling: '/suhL(Y)OOshuhn/' },
 	{ family: 'syllabicity', label: 'syllabic consonant is made readable', ipa: '/ˈɹiːd͡ʒn̩/', respelling: '/REEJuhn/' },

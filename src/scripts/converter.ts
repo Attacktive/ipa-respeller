@@ -206,6 +206,27 @@ const renderSyllable = (parts: SyllablePart[]) => {
 	return rendered;
 };
 
+const stressSeparatesVowels = (tokens: ParsedToken[], index: number) => {
+	const next = tokens[index + 1];
+	if (next?.kind !== 'phoneme' || next.syllabic === false || symbolByIpa.get(next.ipa)?.category !== 'vowel') {
+		return false;
+	}
+
+	// A nucleus can end in one or more non-syllabic vowel components.
+	for (let i = index - 1; i >= 0; i--) {
+		const previous = tokens[i];
+		if (previous.kind !== 'phoneme' || symbolByIpa.get(previous.ipa)?.category !== 'vowel') {
+			return false;
+		}
+
+		if (previous.syllabic !== false) {
+			return true;
+		}
+	}
+
+	return false;
+};
+
 const OPTIONAL_DELIMITERS = {
 	start: '(',
 	end: ')'
@@ -249,6 +270,10 @@ const convert = (ipa: string) => {
 				break;
 			case 'stress':
 				flushSyllable();
+				if (stressSeparatesVowels(tokens, i)) {
+					result.push(' ');
+				}
+
 				pendingStress = token.level === 'primary';
 				break;
 			case 'boundary':

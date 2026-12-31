@@ -246,7 +246,7 @@ describe(
 				['ˈɪ.ɚ', 'IH er'],
 				['ɛ ɚ', 'eh er'],
 				['ɪ ɚ', 'ih er'],
-				['ɛˈɚ', 'ehER'],
+				['ɛˈɚ', 'eh ER'],
 				['ˈɪɚ̩', 'IHer'],
 				['ˈoɪ̯ɚ', 'AWIHer'],
 				['ˈoɛ̯ɚ', 'AWEHer'],
@@ -461,6 +461,28 @@ describe(
 			'respells juː as ew ("few")',
 			() => expect(convert('fjuː'))
 				.toBe('few')
+		);
+
+		it.each(
+			[
+				['/ɹiːˈɛn.tɚ/', '/ree EHN ter/'],
+				['/ˌkjʊɹ.iˈɑ.sə.ti/', '/kyuur ee AH suh tee/'],
+				['/ˌɹiː.ɪˌvæl.juˈeɪ.ʃən/', '/ree ihval ew AY shuhn/'],
+				['/ˌɹiːˌɔɹ.ɡə.nəˈzeɪ.ʃən/', '/ree awr guh nuhZAY shuhn/'],
+				['i.ˈɑ', 'ee AH'],
+				['i ˌɑ', 'ee ah'],
+				['ˈaʊ̯ˌi', 'AU ee'],
+				['ˈɛə̯ˌi', 'EHUH ee'],
+				['iˈə̯', 'eeUH'],
+				['iˈn̩', 'eeUHN'],
+				['ˈɛtˌi', 'EHTee']
+			]
+		)(
+			'separates adjacent vowel nuclei at stress marks in %s',
+			(ipa, respelling) => {
+				expect(convert(ipa))
+					.toBe(respelling);
+			}
 		);
 
 		it(

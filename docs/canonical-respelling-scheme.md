@@ -12,7 +12,11 @@ Each accepted IPA phoneme or supported phoneme chunk has a canonical default res
 
 Primary stress (`ˈ`) uppercases the following syllable. For example, `ˈstrɪkt` becomes `STRIHKT`.
 
-Secondary stress (`ˌ`) ends any pending primary-stress capitalization but has no visible marker of its own. For example, `ˈæbˌstrækt` becomes `ABstrakt`.
+Secondary stress (`ˌ`) ends any pending primary-stress capitalization without capitalizing the next syllable. For example, `ˈæbˌstrækt` becomes `ABstrakt`.
+
+When a primary or secondary stress mark separates adjacent vowel nuclei, the respelling inserts one space: `/ɹiːˈɛn.tɚ/ → /ree EHN ter/` and `/ˌɹiːˌɔɹ.ɡə.nəˈzeɪ.ʃən/ → /ree awr guh nuhZAY shuhn/`.
+A non-syllabic vowel can end the preceding nucleus but cannot start the next one: `ˈɛə̯ˌi → EHUH ee`.
+A consonant on either side of the stress mark prevents this spacing, and an explicit separator already supplies the space.
 
 An explicit syllable boundary (period or space) normally becomes a space: `kæt.ər.pɪl.ər → kat er pihl er`.
 Neither separator produces a space immediately before a [syllabic consonant](#syllabic-and-non-syllabic-marks). A period, but not a space, also disappears in the [PRICE sequence `aɪ.ɚ`](#diphthongs-and-vowel-sequences).
