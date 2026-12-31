@@ -99,6 +99,24 @@ const findRhoticSchwaIndex = (tokens: ParsedToken[], vowelIndex: number, isPrice
 	return undefined;
 };
 
+const isVowelNucleus = (token: ParsedToken | undefined) => token?.kind === 'phoneme' && token.syllabic !== false && symbolByIpa.get(token.ipa)?.category === 'vowel';
+
+const hasNonSyllabicSchwaBeforeROnset = (tokens: ParsedToken[], index: number) => {
+	const schwa = tokens[index];
+	if (schwa?.kind !== 'phoneme' || schwa.ipa !== 'ə' || schwa.syllabic !== false || tokens[index + 1]?.kind !== 'boundary') {
+		return false;
+	}
+
+	let onsetIndex = index + 2;
+	if (tokens[onsetIndex]?.kind === 'stress') {
+		onsetIndex++;
+	}
+
+	const onset = tokens[onsetIndex];
+
+	return onset?.kind === 'phoneme' && (onset.ipa === 'r' || onset.ipa === 'ɹ') && onset.syllabic !== true && isVowelNucleus(tokens[onsetIndex + 1]);
+};
+
 /** Check the first segment because the ŋk chunk as a whole is classified as a stop. */
 const startsWithNasal = (token: ParsedToken | undefined) => token?.kind === 'phoneme' && symbolByIpa.get(token.ipa[0])?.category === 'nasal';
 
@@ -113,6 +131,12 @@ const normalizeVowels = (tokens: ParsedToken[]) => {
 		}
 
 		if (token.kind === 'phoneme' && canStartRhoticSequence(token)) {
+			if (token.ipa === 'ɛ' && hasNonSyllabicSchwaBeforeROnset(tokens, i + 1)) {
+				normalized.push(token);
+				i++;
+				continue;
+			}
+
 			const rhoticIndex = findRhoticSchwaIndex(tokens, i, token.ipa === 'aɪ');
 			if (rhoticIndex !== undefined) {
 				normalized.push({ ...token, ipa: `${token.ipa}ər` });
@@ -207,8 +231,7 @@ const renderSyllable = (parts: SyllablePart[]) => {
 };
 
 const stressSeparatesVowels = (tokens: ParsedToken[], index: number) => {
-	const next = tokens[index + 1];
-	if (next?.kind !== 'phoneme' || next.syllabic === false || symbolByIpa.get(next.ipa)?.category !== 'vowel') {
+	if (!isVowelNucleus(tokens[index + 1])) {
 		return false;
 	}
 

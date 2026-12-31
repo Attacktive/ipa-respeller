@@ -154,6 +154,10 @@ When a period or space directly precedes a syllabic consonant, the syllabic endi
 
 The non-syllabic mark U+032F keeps a marked vowel component inside the preceding nucleus. This can affect stress propagation. For example, `ˈɛə̯` becomes `EHUH`, while the unmarked `ˈɛə` becomes `EHuh`.
 
+When a period or space separates `ɛə̯` from an `r` or `ɹ` that starts the next syllable before a vowel, spell the nucleus `eh` and keep the `r` after the space.
+This gives *fairy* `/ˈfɛə̯.ɹi/ → /FEH ree/` and *airy* `/ˈɛə̯.ɹi/ → /EH ree/` without suggesting an extra syllable.
+An unmarked schwa still starts a new nucleus (`/ˈɛə.ɹi/ → /EHuh ree/`), while a rhotic schwa still gives `air` (`/ˈɛɚ.ɹi/ → /AIR ree/`).
+
 ## Nasal vowels and limited foreign support
 
 This converter is not a general IPA transliterator. It supports the English inventory, a small set of safe aliases, and a limited foreign-reference set that has an explicit project respelling.
