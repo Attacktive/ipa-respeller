@@ -258,6 +258,8 @@ describe(
 				['ɛə̯.ɹɑ', 'eh rah'],
 				['ˈɛə̯.ʃi', 'EHUH shee'],
 				['ˈɛə̯.r', 'EHUH r'],
+				['ˈɛə̯.ɹ̩i', 'EHUHuhree'],
+				['ˈɛə̯.rti', 'EHUH rtee'],
 				['ˈɛə̯ɹi', 'EHUHree'],
 				['ˈoɛ̯ə̯.ɹi', 'AWEHUH ree'],
 				['ˈwaɪ̯.ɚ', 'WIRE'],

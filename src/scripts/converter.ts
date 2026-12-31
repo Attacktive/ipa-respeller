@@ -101,13 +101,7 @@ const findRhoticSchwaIndex = (tokens: ParsedToken[], vowelIndex: number, isPrice
 
 const isVowelNucleus = (token: ParsedToken | undefined) => token?.kind === 'phoneme' && token.syllabic !== false && symbolByIpa.get(token.ipa)?.category === 'vowel';
 
-const hasNonSyllabicSchwaBeforeROnset = (tokens: ParsedToken[], index: number) => {
-	const schwa = tokens[index];
-	if (schwa?.kind !== 'phoneme' || schwa.ipa !== 'ə' || schwa.syllabic !== false || tokens[index + 1]?.kind !== 'boundary') {
-		return false;
-	}
-
-	let onsetIndex = index + 2;
+const startsWithROnset = (tokens: ParsedToken[], onsetIndex: number) => {
 	if (tokens[onsetIndex]?.kind === 'stress') {
 		onsetIndex++;
 	}
@@ -115,6 +109,17 @@ const hasNonSyllabicSchwaBeforeROnset = (tokens: ParsedToken[], index: number) =
 	const onset = tokens[onsetIndex];
 
 	return onset?.kind === 'phoneme' && (onset.ipa === 'r' || onset.ipa === 'ɹ') && onset.syllabic !== true && isVowelNucleus(tokens[onsetIndex + 1]);
+};
+
+const isNonSyllabicSquareBeforeROnset = (tokens: ParsedToken[], index: number) => {
+	const vowel = tokens[index];
+	if (vowel.kind !== 'phoneme' || vowel.ipa !== 'ɛ' || vowel.syllabic === false) {
+		return false;
+	}
+
+	const schwa = tokens[index + 1];
+
+	return schwa?.kind === 'phoneme' && schwa.ipa === 'ə' && schwa.syllabic === false && tokens[index + 2]?.kind === 'boundary' && startsWithROnset(tokens, index + 3);
 };
 
 /** Check the first segment because the ŋk chunk as a whole is classified as a stop. */
@@ -130,13 +135,13 @@ const normalizeVowels = (tokens: ParsedToken[]) => {
 			continue;
 		}
 
-		if (token.kind === 'phoneme' && canStartRhoticSequence(token)) {
-			if (token.ipa === 'ɛ' && hasNonSyllabicSchwaBeforeROnset(tokens, i + 1)) {
-				normalized.push(token);
-				i++;
-				continue;
-			}
+		if (isNonSyllabicSquareBeforeROnset(tokens, i)) {
+			normalized.push(token);
+			i++;
+			continue;
+		}
 
+		if (token.kind === 'phoneme' && canStartRhoticSequence(token)) {
 			const rhoticIndex = findRhoticSchwaIndex(tokens, i, token.ipa === 'aɪ');
 			if (rhoticIndex !== undefined) {
 				normalized.push({ ...token, ipa: `${token.ipa}ər` });
