@@ -110,6 +110,8 @@ For example, `/kɑr/` becomes `/kahr/`, `/stɔr/` becomes `/stawr/`, and `/pʊə
 SQUARE `ɛɚ` and NEAR `ɪɚ` use the same spellings as `ɛər` (`air`) and `ɪər` (`eer`) when the two vowels are adjacent.
 For example, `/ˈbɛɚˌfʊt/` becomes `/BAIRfuut/` and `/ˈkʰlɪɚ.ɚ/` becomes `/KLEER er/`.
 A period, space, intervening stress mark, or explicitly syllabic `ɚ̩` keeps the vowels separate: `ˈɛ.ɚ → EH er` and `ˈɪɚ̩ → IHer`.
+A non-syllabic `ɛ̯` or `ɪ̯` belongs to the preceding nucleus and does not combine with the following `ɚ`: `ˈoɪ̯ɚ → AWIHer`.
+The same mark on the trailing `ɚ` allows the fused spelling: `ˈɪɚ̯ → EER`.
 
 The fused `/aʊər/` chunk uses `auer` whether standalone or part of a larger input, as in `ˈpaʊər.fəl → PAUER fuhl`.
 When the input marks a boundary before `/ɚ/` or `/ər/`, MOUTH retains that boundary, as in `ˈflaʊ.ɚ → FLAU er`.

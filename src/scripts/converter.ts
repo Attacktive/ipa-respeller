@@ -81,6 +81,8 @@ const PRICE_OPEN_SPELLINGS = new Map([
 
 type SyllablePart = PhonemeToken | '(' | ')';
 
+const canStartRhoticSequence = (token: PhonemeToken) => token.ipa === 'aɪ' || (token.syllabic !== false && (token.ipa === 'ɛ' || token.ipa === 'ɪ'));
+
 /** Only PRICE can absorb a rhotic schwa across a period or with explicit syllabicity. */
 const findRhoticSchwaIndex = (tokens: ParsedToken[], vowelIndex: number, isPrice: boolean) => {
 	let index = vowelIndex + 1;
@@ -110,7 +112,7 @@ const normalizeVowels = (tokens: ParsedToken[]) => {
 			continue;
 		}
 
-		if (token.kind === 'phoneme' && (token.ipa === 'aɪ' || token.ipa === 'ɛ' || token.ipa === 'ɪ')) {
+		if (token.kind === 'phoneme' && canStartRhoticSequence(token)) {
 			const rhoticIndex = findRhoticSchwaIndex(tokens, i, token.ipa === 'aɪ');
 			if (rhoticIndex !== undefined) {
 				normalized.push({ ...token, ipa: `${token.ipa}ər` });
