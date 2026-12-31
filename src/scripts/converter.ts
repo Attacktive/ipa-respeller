@@ -81,16 +81,16 @@ const PRICE_OPEN_SPELLINGS = new Map([
 
 type SyllablePart = PhonemeToken | '(' | ')';
 
-/** Finds rhotic schwa directly after the PRICE vowel or across one explicit period. */
-const findPriceRhoticIndex = (tokens: ParsedToken[], priceIndex: number) => {
-	let index = priceIndex + 1;
+/** Only PRICE can absorb a rhotic schwa across a period or with explicit syllabicity. */
+const findRhoticSchwaIndex = (tokens: ParsedToken[], vowelIndex: number, isPrice: boolean) => {
+	let index = vowelIndex + 1;
 	const next = tokens[index];
-	if (next?.kind === 'boundary' && next.separator === '.') {
+	if (isPrice && next?.kind === 'boundary' && next.separator === '.') {
 		index++;
 	}
 
 	const rhotic = tokens[index];
-	if (rhotic?.kind === 'phoneme' && rhotic.ipa === 'ɚ') {
+	if (rhotic?.kind === 'phoneme' && rhotic.ipa === 'ɚ' && (isPrice || rhotic.syllabic !== true)) {
 		return index;
 	}
 
@@ -110,10 +110,10 @@ const normalizeVowels = (tokens: ParsedToken[]) => {
 			continue;
 		}
 
-		if (token.kind === 'phoneme' && token.ipa === 'aɪ') {
-			const rhoticIndex = findPriceRhoticIndex(tokens, i);
+		if (token.kind === 'phoneme' && (token.ipa === 'aɪ' || token.ipa === 'ɛ' || token.ipa === 'ɪ')) {
+			const rhoticIndex = findRhoticSchwaIndex(tokens, i, token.ipa === 'aɪ');
 			if (rhoticIndex !== undefined) {
-				normalized.push({ ...token, ipa: 'aɪər' });
+				normalized.push({ ...token, ipa: `${token.ipa}ər` });
 				i = rhoticIndex;
 				continue;
 			}

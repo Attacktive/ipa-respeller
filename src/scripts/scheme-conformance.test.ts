@@ -51,6 +51,8 @@ const CONFORMANCE_CASES: ConformanceCase[] = [
 	{ family: 'rhotic vowels', label: 'ordinary vowel plus r', ipa: '/kɑr/', respelling: '/kahr/' },
 	{ family: 'rhotic vowels', label: 'open-o plus r', ipa: '/stɔr/', respelling: '/stawr/' },
 	{ family: 'rhotic vowels', label: 'fused cure-like vowel', ipa: '/pʊər/', respelling: '/poor/' },
+	{ family: 'rhotic vowels', label: 'square vowel with rhotic schwa', ipa: 'ɛɚ', respelling: 'air' },
+	{ family: 'rhotic vowels', label: 'near vowel with rhotic schwa', ipa: 'ɪɚ', respelling: 'eer' },
 	{ family: 'stress', label: 'primary stress uppercases the syllable', ipa: 'ˈstrɪkt', respelling: 'STRIHKT' },
 	{ family: 'stress', label: 'secondary stress stops primary stress propagation', ipa: 'ˈæbˌstrækt', respelling: 'ABstrakt' },
 	{ family: 'multisyllabic', label: 'explicit syllable boundaries become spaces', ipa: 'kæt.ər.pɪl.ər', respelling: 'kat er pihl er' },

@@ -107,6 +107,10 @@ Familiar fused rhotic spellings remain explicit rather than being derived:
 
 For example, `/kɑr/` becomes `/kahr/`, `/stɔr/` becomes `/stawr/`, and `/pʊər/` becomes `/poor/`.
 
+SQUARE `ɛɚ` and NEAR `ɪɚ` use the same spellings as `ɛər` (`air`) and `ɪər` (`eer`) when the two vowels are adjacent.
+For example, `/ˈbɛɚˌfʊt/` becomes `/BAIRfuut/` and `/ˈkʰlɪɚ.ɚ/` becomes `/KLEER er/`.
+A period, space, intervening stress mark, or explicitly syllabic `ɚ̩` keeps the vowels separate: `ˈɛ.ɚ → EH er` and `ˈɪɚ̩ → IHer`.
+
 The fused `/aʊər/` chunk uses `auer` whether standalone or part of a larger input, as in `ˈpaʊər.fəl → PAUER fuhl`.
 When the input marks a boundary before `/ɚ/` or `/ər/`, MOUTH retains that boundary, as in `ˈflaʊ.ɚ → FLAU er`.
 
